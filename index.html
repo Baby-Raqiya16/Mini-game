@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rock Paper Scissors ✨</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(120deg, #f6d365, #fda085);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    h1 {
+      color: #fff;
+      text-shadow: 0 3px 6px rgba(0,0,0,0.2);
+      margin-bottom: 1rem;
+      font-size: 2rem;
+    }
+
+    .choices {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .choice {
+      background: rgba(255,255,255,0.8);
+      padding: 1rem 2rem;
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: 1.5rem;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+      transition: 0.2s;
+    }
+
+    .choice:hover {
+      transform: scale(1.1);
+      background: #fff;
+    }
+
+    .result {
+      margin-top: 2rem;
+      font-size: 1.3rem;
+      color: #fff;
+      font-weight: 500;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .scoreboard {
+      margin-top: 1.5rem;
+      color: #fff;
+      font-size: 1rem;
+      background: rgba(255,255,255,0.2);
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+    }
+
+    button {
+      margin-top: 2rem;
+      padding: 0.6rem 1.5rem;
+      background: #fff;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #333;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎮 Rock Paper Scissors 🎮</h1>
+
+  <div class="choices">
+    <div class="choice" onclick="play('rock')">✊ Rock</div>
+    <div class="choice" onclick="play('paper')">✋ Paper</div>
+    <div class="choice" onclick="play('scissors')">✌️ Scissors</div>
+  </div>
+
+  <div class="result" id="result">Make your move 👇</div>
+
+  <div class="scoreboard">
+    You: <span id="userScore">0</span> | CPU: <span id="cpuScore">0</span>
+  </div>
+
+  <button onclick="resetGame()">Reset Game 🔄</button>
+
+  <script>
+    let userScore = 0;
+    let cpuScore = 0;
+
+    function play(userChoice) {
+      const choices = ['rock', 'paper', 'scissors'];
+      const cpuChoice = choices[Math.floor(Math.random() * 3)];
+
+      let resultText = '';
+
+      if (userChoice === cpuChoice) {
+        resultText = `It's a tie! You both chose ${userChoice} 😐`;
+      } else if (
+        (userChoice === 'rock' && cpuChoice === 'scissors') ||
+        (userChoice === 'paper' && cpuChoice === 'rock') ||
+        (userChoice === 'scissors' && cpuChoice === 'paper')
+      ) {
+        resultText = `You win! ${userChoice} beats ${cpuChoice} 😎`;
+        userScore++;
+      } else {
+        resultText = `You lose! ${cpuChoice} beats ${userChoice} 😭`;
+        cpuScore++;
+      }
+
+      document.getElementById('result').textContent = resultText;
+      document.getElementById('userScore').textContent = userScore;
+      document.getElementById('cpuScore').textContent = cpuScore;
+    }
+
+    function resetGame() {
+      userScore = 0;
+      cpuScore = 0;
+      document.getElementById('userScore').textContent = 0;
+      document.getElementById('cpuScore').textContent = 0;
+      document.getElementById('result').textContent = 'Make your move 👇';
+    }
+  </script>
+</body>
+</html>
